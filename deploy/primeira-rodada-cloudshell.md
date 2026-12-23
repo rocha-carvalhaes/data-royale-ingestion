@@ -8,7 +8,7 @@ Abra https://console.cloud.google.com no navegador do celular (modo "versão par
 
 ## 1. Código
 ```bash
-git clone https://github.com/rocha-carvalhaes/clash-royale-ingestion.git && cd clash-royale-ingestion
+git clone https://github.com/rocha-carvalhaes/data-royale-ingestion.git && cd data-royale-ingestion
 ```
 
 ## 2. Bucket público (em outro ambiente, troque o nome: ele precisa ser único no mundo)

@@ -44,7 +44,7 @@ Inclua `dono/repositorio` na lista `REPOS` do script. Os filtros e o nome curto 
 
 ## Cópias desta skill
 
-Esta pasta existe em `clash-royale-ingestion` (versão canônica) e em `data-royale`. Ao alterar uma, copie a pasta inteira para a outra, para não divergirem.
+Esta pasta existe em `data-royale-ingestion` (versão canônica) e em `data-royale`. Ao alterar uma, copie a pasta inteira para a outra, para não divergirem.
 
 ## Cuidados
 

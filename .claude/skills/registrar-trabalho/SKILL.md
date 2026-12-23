@@ -5,11 +5,11 @@ description: Registra no GitHub Issues todo trabalho novo do projeto (feature, b
 
 # Registrar trabalho no GitHub Issues
 
-O backlog deste projeto vive em https://github.com/rocha-carvalhaes/clash-royale-ingestion/issues. O agente é o responsável por mantê-lo atualizado. Trabalho sem issue não existe para o projeto.
+O backlog deste projeto vive em https://github.com/rocha-carvalhaes/data-royale-ingestion/issues. O agente é o responsável por mantê-lo atualizado. Trabalho sem issue não existe para o projeto.
 
 ## Ferramentas
 
-Dono e repositório: `rocha-carvalhaes` / `clash-royale-ingestion` (abaixo, `R` = `repos/rocha-carvalhaes/clash-royale-ingestion`).
+Dono e repositório: `rocha-carvalhaes` / `data-royale-ingestion` (abaixo, `R` = `repos/rocha-carvalhaes/data-royale-ingestion`).
 
 **Use `gh api` (REST).** Em sessões na nuvem, as ferramentas `mcp__github__*` foram retiradas e o GraphQL é recusado, então `gh issue ...`, `gh label list` e similares falham. Se o servidor MCP do GitHub estiver disponível (por exemplo, no VS Code com o `.mcp.json` da #3), pode usá-lo no lugar. Corpos de issue e comentários vão em arquivo (`-F body=@arquivo.md`), de preferência no diretório temporário da sessão.
 
@@ -56,7 +56,7 @@ Plano de 3 repositórios, com as issues no repositório do código a que se refe
 
 | Repositório | Cuida de | Situação |
 |---|---|---|
-| `clash-royale-ingestion` (este) | ingestão, infra, custos, monitoramento e as iniciativas que cruzam repositórios (ex.: #14) | existe |
+| `data-royale-ingestion` (este) | ingestão, infra, custos, monitoramento e as iniciativas que cruzam repositórios (ex.: #14) | existe |
 | warehouse (dbt) | `area:warehouse` | ainda não criado |
 | página de analytics | `area:app` | ainda não criado |
 
