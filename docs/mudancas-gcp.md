@@ -49,6 +49,26 @@ Os horários de IAM, APIs, bucket e segredo vêm do log de auditoria; os da VM, 
 - Semeadura: `UPDATE players_watchlist SET is_active = false, motivo_saida = 'remocao' WHERE NOT publicar AND origem LIKE 'adversario:%';` (para apagar de vez: `DELETE` na mesma condição; o histórico no bronze permanece) e `UPDATE players_watchlist SET semear_adversarios = false;`.
 - Semeadura contínua: `SEED_OPPONENTS=off` no `.env` (ligado às 04:07).
 
+## 2026-12-23 (warehouse, issue #17)
+
+| Hora (UTC) | Mudança | Origem |
+|---|---|---|
+| ~14:13 | **`infra/warehouse_gcp.sh`:** API `sts.googleapis.com` ativada; bucket **privado** `data-royale-warehouse` (us-central1, acesso uniforme, prevenção de acesso público forçada, classe Standard, sem regra de ciclo de vida; exclusão reversível de 7 dias); conta de serviço `data-royale-warehouse-ci` **sem papel no projeto**, com `objectViewer` no bronze e `objectAdmin` no bucket novo; pool `github-actions` e provedor OIDC `data-royale-warehouse`; `workloadIdentityUser` na conta só para o repositório `rocha-carvalhaes/data-royale-warehouse` | autorizado pelo usuário; silver e gold do warehouse (#17) |
+
+A identidade do Actions só vale para o repositório `data-royale-warehouse` (id `1508725658`, dono `140097569`) **na branch `main`**: PR, fork e outras branches não conseguem assumir a conta. Sem chave JSON. O bronze continua write-once (a conta nova só lê).
+
+**Como investigar:** `gcloud storage buckets get-iam-policy gs://data-royale-warehouse`; `gcloud iam workload-identity-pools providers describe data-royale-warehouse --workload-identity-pool github-actions --location global` (confere a `attributeCondition`); no log de auditoria, `protoPayload.serviceName="sts.googleapis.com"` mostra cada troca de token. Falha de autenticação no Actions costuma ser a condição (branch diferente de `main`, repositório renomeado) ou o papel no bucket.
+
+**Como desfazer:**
+```bash
+P=clash-royale-ingestion; E=data-royale-warehouse-ci@$P.iam.gserviceaccount.com
+gcloud iam workload-identity-pools providers delete data-royale-warehouse --workload-identity-pool github-actions --location global --project $P
+gcloud iam workload-identity-pools delete github-actions --location global --project $P
+gcloud storage buckets remove-iam-policy-binding gs://clash-royale-raw-battlelog --member serviceAccount:$E --role roles/storage.objectViewer
+gcloud iam service-accounts delete $E --project $P
+gcloud storage rm -r gs://data-royale-warehouse    # só se estiver vazio ou descartável
+```
+
 ## Se algo falhar
 **Sinais de falta de permissão:** erro 403 no log; `storage_error` em `fetch_log`; status diferente de `success` em `run_log` ou `publish_log`. O que usa a conta da VM só tem acesso aos dois buckets, então um recurso novo do GCP usado por ela falha até receber permissão própria.
 
