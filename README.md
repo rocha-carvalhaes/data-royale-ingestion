@@ -1,4 +1,4 @@
-# clash-royale-ingestion
+# data-royale-ingestion
 
 **Keeps the battles the Clash Royale API forgets and hands the history to the page, ready to read.**
 *Guarda as batalhas que a API do Clash Royale esquece e entrega o histórico pronto para a página.*
@@ -124,7 +124,7 @@ tests/           pytest
 - [x] New-tag request: Cloud Run endpoint, Turnstile, private queue, VM job and status (live)
 - [x] ~57 players on the watchlist, the VM with no open SSH and reached only through IAP
 - [ ] **Removal on request** is still manual (a command is planned)
-- [ ] **Analysis of refused requests** ([#60](https://github.com/rocha-carvalhaes/clash-royale-ingestion/issues/60))
+- [ ] **Analysis of refused requests** ([#60](https://github.com/rocha-carvalhaes/data-royale-ingestion/issues/60))
 - [ ] dbt warehouse (`data-royale-warehouse` repository, not created yet)
 
 Conventions, decisions and the work log are in [`CLAUDE.md`](CLAUDE.md) and [`docs/retomada.md`](docs/retomada.md) (Portuguese). Code, comments and commits are in Portuguese; identifiers in English.
@@ -133,7 +133,7 @@ Conventions, decisions and the work log are in [`CLAUDE.md`](CLAUDE.md) and [`do
 
 | Repository | Role |
 |---|---|
-| **`clash-royale-ingestion`** (this one) | Collection, publishing, reconciliation, the request queue and endpoint, costs and monitoring |
+| **`data-royale-ingestion`** (this one) | Collection, publishing, reconciliation, the request queue and endpoint, costs and monitoring |
 | [`data-royale`](https://github.com/rocha-carvalhaes/data-royale) | The page |
 | `data-royale-warehouse` | dbt warehouse (not created yet) |
 
@@ -256,7 +256,7 @@ tests/           pytest
 - [x] Pedido de tag nova: endpoint no Cloud Run, Turnstile, fila privada, job na VM e status (no ar)
 - [x] ~57 jogadores na watchlist, a VM sem SSH aberto e acessada só pelo túnel IAP
 - [ ] **Remoção sob pedido** ainda é manual (um comando está planejado)
-- [ ] **Análise dos pedidos recusados** ([#60](https://github.com/rocha-carvalhaes/clash-royale-ingestion/issues/60))
+- [ ] **Análise dos pedidos recusados** ([#60](https://github.com/rocha-carvalhaes/data-royale-ingestion/issues/60))
 - [ ] Warehouse com dbt (repositório `data-royale-warehouse`, ainda não criado)
 
 Convenções, decisões e o registro de trabalho estão no [`CLAUDE.md`](CLAUDE.md) e em [`docs/retomada.md`](docs/retomada.md). Código, comentários e commits em português; identificadores em inglês.
@@ -265,7 +265,7 @@ Convenções, decisões e o registro de trabalho estão no [`CLAUDE.md`](CLAUDE.
 
 | Repositório | Papel |
 |---|---|
-| **`clash-royale-ingestion`** (este) | Coleta, publicação, reconciliação, fila e endpoint de pedidos, custos e monitoramento |
+| **`data-royale-ingestion`** (este) | Coleta, publicação, reconciliação, fila e endpoint de pedidos, custos e monitoramento |
 | [`data-royale`](https://github.com/rocha-carvalhaes/data-royale) | A página |
 | `data-royale-warehouse` | Warehouse com dbt (ainda não criado) |
 

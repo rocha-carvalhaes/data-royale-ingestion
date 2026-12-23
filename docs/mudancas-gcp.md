@@ -60,3 +60,11 @@ gcloud compute firewall-rules create default-allow-ssh --network default --allow
 A regra `default-allow-rdp` (tcp:3389) não foi recriada de propósito: a VM é Linux. O cron e o Healthchecks não dependem da porta 22.
 
 O log de auditoria de atividade administrativa é guardado pelo Google por prazo limitado (400 dias, pelo padrão documentado). Depois disso, este arquivo é o registro.
+
+## Renomeação do repositório no GitHub (#22)
+
+`rocha-carvalhaes/clash-royale-ingestion` → `rocha-carvalhaes/data-royale-ingestion`. Só o repositório mudou: o projeto GCP (`clash-royale-ingestion`), a VM, o IP, os buckets, os logs em `/var/log` e o diretório `/opt/clash-royale-ingestion` continuam com o nome antigo.
+
+- Na VM e em qualquer clone: `git remote set-url origin https://github.com/rocha-carvalhaes/data-royale-ingestion.git` (o GitHub redireciona a URL antiga, mas não reutilize o nome antigo para outro repositório).
+- Conferir: `git remote -v` e um `git pull` na VM.
+- Desfazer: renomear de volta em Settings → General e repetir o `set-url`.
